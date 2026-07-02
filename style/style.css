@@ -1,88 +1,191 @@
+/* RESET & VARIABLES */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --bg-color: #fcfcfc;
+  --text-color: #111111;
+  --accent-color: #ff0055;
+  --gray-light: #f0f0f0;
+  --gray-text: #777777;
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
-  background: #f5f5f5;
-  color: black;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* GALERÍA */
+/* GALERÍA SUPERIOR COMPACTA */
 .top-gallery {
-  display: flex;
-  gap: 10px;
-  padding: 20px;
+  width: 100%;
   overflow-x: auto;
+  padding: 30px 20px;
+  background: transparent;
+  /* Ocultar barra de scroll en navegadores modernos */
+  scrollbar-width: none; 
+}
+.top-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 16px;
 }
 
 .top-gallery img {
-  height: 110px;
+  height: 140px;
+  width: auto;
   object-fit: cover;
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
+  border-radius: 4px; /* Un toque sutil de suavizado */
+  opacity: 0.4;
+  filter: grayscale(30%);
+  transition: var(--transition-smooth);
+  cursor: pointer;
 }
 
 .top-gallery img:hover {
   opacity: 1;
+  filter: grayscale(0%);
+  transform: translateY(-4px);
 }
 
-/* HERO */
+/* SECCIÓN HERO (MÁXIMO IMPACTO) */
 .hero {
   display: flex;
-  flex-direction: column; /* IMPORTANTE */
-  /* justify-content: center; */
+  justify-content: center;
   align-items: center;
-  height: 60vh;
+  height: 55vh;
+  text-align: center;
 }
 
-.hero h1 {
-  font-size: 150px;
-  margin-top: -50px;
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: var(--gray-text);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 8vw, 9rem); /* Se adapta perfectamente a móviles y pantallas enormes */
   font-weight: 900;
-  letter-spacing: -2px;
+  letter-spacing: -4px;
+  line-height: 0.9;
+  cursor: default;
+  transition: var(--transition-smooth);
 }
-.hero h1:hover {
-    color: rgb(255, 0, 85);
-    
-    transition: 1s;
+
+.hero-title:hover {
+  color: var(--accent-color);
+  transform: scale(1.02);
 }
-h2 {
-    font-size: 20px;
-  font-weight: 50;
-  letter-spacing: -2px;
-    margin-bottom: 10px;
-  opacity: 0.7;
-  
-}
-/* FOOTER */
+
+/* FOOTER FLOTANTE ESTILO PREMIUM */
 .footer {
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
-  padding: 20px;
+  padding: 25px 40px;
   display: flex;
   justify-content: space-between;
-  background: #eaeaea;
-  transition: background 0.3s ease;
+  align-items: center;
+  background: rgba(252, 252, 252, 0.8);
+  backdrop-filter: blur(10px); /* Efecto cristal esmerilado detrás */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+  z-index: 100;
 }
 
-/* EFECTO HOVER GLOBAL */
 .footer:hover {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.02);
 }
 
-/* LINKS */
-.footer a {
-  margin: 0 10px;
+.footer-section {
+  flex: 1;
+}
+
+.footer-left {
+  text-align: left;
+  font-weight: 500;
+}
+
+.footer-center {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.footer-right {
+  text-align: right;
+  color: var(--gray-text);
+}
+
+/* ENLACES NAV */
+.nav-link {
   text-decoration: none;
-  color: black;
-  opacity: 0.6;
-  transition: opacity 0.3s;
+  color: var(--text-color);
+  position: relative;
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+  padding: 4px 0;
 }
 
-.footer a:hover {
+.nav-link:hover {
   opacity: 1;
+}
+
+/* Línea animada debajo de los links */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--text-color);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* RESPONSIVE PARA MÓVILES */
+@media (max-width: 768px) {
+  .footer {
+    position: relative;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .footer-section, .footer-left, .footer-right {
+    text-align: center;
+  }
+  .hero {
+    height: 40vh;
+  }
 }
