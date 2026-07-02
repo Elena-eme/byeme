@@ -19,7 +19,7 @@ body {
 }
 
 .top-gallery img {
-  height: 80px;
+  height: 110px;
   object-fit: cover;
   opacity: 0.8;
   transition: opacity 0.3s ease;
@@ -32,17 +32,31 @@ body {
 /* HERO */
 .hero {
   display: flex;
-  justify-content: center;
+  flex-direction: column; /* IMPORTANTE */
+  /* justify-content: center; */
   align-items: center;
   height: 60vh;
 }
 
 .hero h1 {
-  font-size: 120px;
+  font-size: 150px;
+  margin-top: -50px;
   font-weight: 900;
   letter-spacing: -2px;
 }
-
+.hero h1:hover {
+    color: rgb(255, 0, 85);
+    
+    transition: 1s;
+}
+h2 {
+    font-size: 20px;
+  font-weight: 50;
+  letter-spacing: -2px;
+    margin-bottom: 10px;
+  opacity: 0.7;
+  
+}
 /* FOOTER */
 .footer {
   position: fixed;
